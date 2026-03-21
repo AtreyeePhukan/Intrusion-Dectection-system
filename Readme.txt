@@ -1,79 +1,236 @@
-Intrusion Detection System (IDS) Review and Comparative Analysis
----------------------------------------------------------------
+# Intrusion Detection System (IDS) — Review & Comparative Analysis
 
-Project Overview:
-This project presents a comprehensive review and experimental study of Intrusion Detection Systems (IDS) using the UNSW-NB15 dataset. 
-The focus is on evaluating a wide range of Machine Learning (ML) and Deep Learning (DL) algorithms to compare their effectiveness in 
-classifying normal vs. attack traffic. The results provide insights into which techniques are more effective for IDS in terms of 
-accuracy, speed, and robustness.
+> A comprehensive experimental study evaluating **40+ Machine Learning and Deep Learning algorithms** on the UNSW-NB15 dataset for binary classification of network traffic (Normal vs. Attack).
 
-Datasets:
-- Training data: stored in the `datasets/` folder 
-  Example: `datasets/UNSW_NB_15_train_JA_SMOTE_ENN.csv`
-- Testing data: `UNSW_NB_15_test_JA.csv` (used for evaluation)
+---
 
-The training dataset is pre-processed (SMOTE, ENN, IPF, etc.) to balance classes. 
-Labels include `0 = Normal` and `1 = Attack`, with categorical fields such as protocol, service, state, and numerical features 
-representing traffic behavior.
+## Table of Contents
 
-Code Description:
-The main script `UNSW_NB_15_Train_Test_Validation_60_20_20_ML_Algos.py`:
-1. Loads the dataset, splits it into Train/Test/Validation (60/20/20).
-2. Trains and evaluates 40+ ML/DL algorithms, including:
-   - Classical ML: Decision Tree, Logistic Regression, Random Forest, KNN, SVM, Gradient Boosting, XGBoost, Naive Bayes, 
-     Passive Aggressive, Ridge Classifier, Nearest Centroid, ExtraTrees, LightGBM, Cost-sensitive methods, etc.
-   - Shallow/Deep Neural Networks: ANN, DNN, CNN, RNN (LSTM, GRU), Feedforward NN, Autoencoders, Deep Belief Networks, 
-     Boltzmann Machines, RBMs, Stochastic Gradient, etc.
-   - Ensembles: Bagging, AdaBoost, CSBC, EDLNs (ensemble of deep networks).
-   - Advanced methods: Domain Adversarial Neural Networks (DANN), Fuzzy C-means clustering, Gaussian Mixture Models (GMM), 
-     Extreme Learning Machines (ELM).
-3. For each algorithm, computes metrics such as:
-   - Accuracy, Precision, Recall, F1-score
-   - Balanced Accuracy, Cohen’s Kappa, Matthews Correlation
-   - Hamming Loss, Jaccard Score, Zero-One Loss
-   - Mean Absolute Error, RMSE, R² Score
-   - Training and Prediction time
-4. Saves metrics into a single CSV file for comparison:
-   Example: `UNSW_NB_15_train_JA_SMOTE_ENN_Train_Test_Validation_60_20_20_Metrics_output.csv`
-5. Generates confusion matrices for each algorithm and saves them as `.png` images.
+- [Project Overview](#project-overview)
+- [Dataset](#dataset)
+- [Code Description](#code-description)
+- [Algorithms Evaluated](#algorithms-evaluated)
+- [Metrics Computed](#metrics-computed)
+- [Sample Data](#sample-data)
+- [Sample Output](#sample-output)
+- [How to Run](#how-to-run)
+- [Dependencies](#dependencies)
+- [Notes](#notes)
+- [Author](#author)
 
-Sample Dataset (first 2 rows):
+---
+
+## Project Overview
+
+This project presents a **review and experimental validation** of Intrusion Detection Systems (IDS) using the [UNSW-NB15 dataset](https://research.unsw.edu.au/projects/unsw-nb15-dataset). A wide range of ML and DL algorithms are trained, tested, and compared across multiple performance dimensions including accuracy, speed, and robustness.
+
+The primary goal is **comparative evaluation** — no single "best" model is assumed. Instead, the results provide actionable insights into which approaches are most suitable for real-world IDS deployment.
+
+This work contributes as a **review paper with experimental validation** (currently unpublished academic work).
+
+---
+
+## Dataset
+
+| Split | File |
+|---|---|
+| Training | `datasets/UNSW_NB_15_train_JA_SMOTE_ENN.csv` |
+| Testing | `UNSW_NB_15_test_JA.csv` |
+
+The datasets are stored in the `datasets/` folder. Training data has been pre-processed using balancing techniques:
+
+- **SMOTE** — Synthetic Minority Over-sampling Technique
+- **ENN** — Edited Nearest Neighbours
+- **IPF** — Iterative Partitioning Filter
+
+### Label Encoding
+
+| Label | Class |
+|---|---|
+| `0` | Normal |
+| `1` | Attack |
+
+### Categorical Features
+
+- `proto` — Network protocol
+- `service` — Application-layer service
+- `state` — Connection state
+
+---
+
+## Code Description
+
+**Main script:** `UNSW_NB_15_Train_Test_Validation_60_20_20_ML_Algos.py`
+
+The script performs the following steps:
+
+1. **Loads** the selected dataset and **splits** it into Train / Test / Validation sets using a **60 / 20 / 20** ratio.
+2. **Trains and evaluates** 40+ ML and DL algorithms.
+3. **Computes** a comprehensive set of performance metrics for each algorithm.
+4. **Saves** all metrics into a single CSV file for side-by-side comparison.
+5. **Generates** confusion matrix plots (`.png`) for each algorithm.
+
+---
+
+## Algorithms Evaluated
+
+### Classical Machine Learning
+
+- Decision Tree, Logistic Regression, Random Forest, KNN, SVM
+- Gradient Boosting, XGBoost, LightGBM
+- Naive Bayes, Passive Aggressive Classifier, Ridge Classifier
+- Nearest Centroid, Extra Trees
+- Cost-sensitive learning methods
+
+### Neural Networks (Shallow & Deep)
+
+- ANN, DNN, CNN
+- RNN variants: **LSTM**, **GRU**
+- Feedforward Neural Networks
+- Autoencoders
+- Deep Belief Networks (DBN)
+- Restricted Boltzmann Machines (RBM)
+- Stochastic Gradient-based models
+
+### Ensemble Methods
+
+- Bagging, AdaBoost
+- Cost-Sensitive Boosting Classifier (CSBC)
+- Ensemble of Deep Learning Networks (EDLNs)
+
+### Advanced / Hybrid Methods
+
+- Domain Adversarial Neural Networks (DANN)
+- Fuzzy C-Means Clustering
+- Gaussian Mixture Models (GMM)
+- Extreme Learning Machines (ELM)
+
+---
+
+## Metrics Computed
+
+For each algorithm, the following metrics are recorded:
+
+| Category | Metrics |
+|---|---|
+| **Classification** | Accuracy, Precision, Recall, F1-Score |
+| **Robustness** | Balanced Accuracy, Cohen's Kappa, Matthews Correlation Coefficient |
+| **Loss-based** | Hamming Loss, Zero-One Loss |
+| **Similarity** | Jaccard Score |
+| **Regression-style** | Mean Absolute Error (MAE), RMSE, R² Score |
+| **Timing** | Training Time (sec), Prediction Time (sec) |
+| **Validation** | Validation Accuracy |
+
+---
+
+## Sample Data
+
+First two rows of the dataset:
+
+```csv
 srcip,sport,dstip,dsport,proto,state,dur,sbytes,dbytes,attack_cat,label
 149.171.126.14,513,175.45.176.3,21,tcp,FIN,0,20,40,Normal,0
 175.45.176.2,49154,149.171.126.6,80,tcp,CON,1,500,1000,Generic,1
+```
 
+---
 
-Sample Output (metrics file excerpt):
+## Sample Output
+
+Excerpt from the generated metrics CSV:
+
+```csv
 algo vs matrices,time to train(sec),time to predic(sec),accuracy_score,precision_score,recall_score,f1_score,val accuracy
 Random Forest,12.45,0.56,0.957,0.955,0.958,0.956,0.954
 XGBoost,14.21,0.62,0.962,0.961,0.963,0.962,0.960
 CNN,320.54,2.35,0.971,0.972,0.971,0.971,0.969
+```
 
+_Example output filename:_
+`UNSW_NB_15_train_JA_SMOTE_ENN_Train_Test_Validation_60_20_20_Metrics_output.csv`
 
-How to Run:
-1. Place datasets in the `datasets/` folder.
-2. Edit the dataset selection in the script (choose between SMOTE_ENN or SMOTE_IPF versions).
-3. Run the script:
-   python UNSW_NB_15_Train_Test_Validation_60_20_20_ML_Algos.py
-4. Outputs:
-- CSV file of metrics (comparisons of all algorithms).
-- Confusion matrix plots in PNG format (one per algorithm).
+---
 
-Dependencies:
-Install required libraries via:
+## How to Run
+
+### 1. Prepare the Dataset
+
+Place all dataset files inside the `datasets/` folder:
+
+```
+datasets/
+├── UNSW_NB_15_train_JA_SMOTE_ENN.csv
+├── UNSW_NB_15_train_JA_SMOTE_IPF.csv
+└── UNSW_NB_15_test_JA.csv
+```
+
+### 2. Select Dataset Variant
+
+Open the main script and choose your desired pre-processing variant:
+
+```python
+# In UNSW_NB_15_Train_Test_Validation_60_20_20_ML_Algos.py
+# Toggle between SMOTE_ENN or SMOTE_IPF dataset
+dataset_path = "datasets/UNSW_NB_15_train_JA_SMOTE_ENN.csv"
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-Key dependencies: numpy, pandas, scikit-learn, xgboost, lightgbm, tensorflow, keras, matplotlib, seaborn, scikit-fuzzy.
+### 4. Run the Script
 
-Notes:
-- The datasets and some parts of the code were received during internship work, but this project customizes and extends them for a 
-  comprehensive IDS review.
-- Majority of the testing and training is added newly for the purpose of finding the best algorithm for an Intrusion Detection System
-- The goal is comparative evaluation: no single "best" model is assumed, but insights can be drawn from results across 
-  multiple approaches.
-- This project contributes as a review paper with experimental validation of IDS algorithms.
-- This project is part of a review paper on IDS prepared as academic work (currently unpublished).
+```bash
+python UNSW_NB_15_Train_Test_Validation_60_20_20_ML_Algos.py
+```
 
-Author:
-- Atreyee Phukan
+### 5. Collect Outputs
 
+After execution, the following files will be generated:
+
+```
+outputs/
+├── UNSW_NB_15_..._Metrics_output.csv   # Full metrics comparison table
+├── confusion_matrix_RandomForest.png    # Confusion matrix per algorithm
+├── confusion_matrix_XGBoost.png
+├── confusion_matrix_CNN.png
+└── ...
+```
+
+---
+
+## Dependencies
+
+Install all required packages using:
+
+```bash
+pip install -r requirements.txt
+```
+
+| Library | Purpose |
+|---|---|
+| `numpy`, `pandas` | Data handling |
+| `scikit-learn` | Classical ML algorithms & metrics |
+| `xgboost`, `lightgbm` | Gradient boosting frameworks |
+| `tensorflow`, `keras` | Deep learning models |
+| `matplotlib`, `seaborn` | Visualization & confusion matrices |
+| `scikit-fuzzy` | Fuzzy C-Means clustering |
+
+---
+
+## Notes
+
+- The base datasets and partial code were received during internship work. This project **customizes and significantly extends** them for a comprehensive IDS review.
+- The majority of the training, testing, and algorithm implementations were **added independently** for the purpose of finding the best-performing algorithm for IDS.
+- This project is part of an **academic review paper** (currently unpublished).
+- No single "best" model is assumed — the goal is holistic, empirical comparison across diverse algorithmic families.
+
+---
+
+## Author
+
+**Atreyee Phukan**
+
+_Academic project — Intrusion Detection System Review Paper (unpublished)_
